@@ -1,0 +1,43 @@
+*restart,read,step=7,write,freq=1
+*******************************************************************************
+***************************** STEP-VI BRAKING ****************************
+*******************************************************************************
+*step,nlgeom=yes
+*steady state transport
+0.1,1.0
+*CHANGE FRICTION,INTERACTION=TREADROAD
+*FRICTION,SLIP=0.01
+0.52
+*CHANGE FRICTION,INTERACTION=IntProp-1
+*FRICTION
+0.7
+*motion,type=velocity,translation
+ALLNODES,3,,-11111.11
+*transport velocity
+ALLNODES,-35.0
+*contact controls, automatic tolerances
+*output,field,freq=1
+*node output,nset=road
+u,rf,a,v
+*element output,rebar
+s,le,rbfor,rbang
+*contact output,var=all
+*element output
+s,le,sener
+*node output
+u,rf,a,v
+*output,history,freq=1
+*node output,nset=road
+u,rf,a,v
+*endstep
+*******************************************************************************
+***************************** STEP-VII TRACTION *******************************
+*******************************************************************************
+*step,nlgeom
+*steady state transport
+0.1,1.0
+*transport velocity
+ALLNODES,-45.0
+*endstep
+*******************************************************************************
+*******************************************************************************

@@ -1,0 +1,30 @@
+*Heading
+**150 60 ZR17 ATR 3175R  TL --  SECTOR
+*******************************************************************************
+*******************************************************************************
+*SYMMETRIC MODEL GENERATION, REVOLVE, NODE=30000, ELEM=30000
+0, 0, 0, 0, 1, 0
+0, 0, 1
+30, 18
+*INCLUDE, input=TREAD.inp
+*Solid section, elset=SOLIDMAP, material=RUBBER, CONTROLS=ENH
+*TIE, type=SURFACE TO SURFACE, name=AXI
+TREAD-TIE-SURF, AXITIESURF
+*NSET, NSET=ALLNODES,ELSET=SOLIDMAP
+*******************************************************************************
+***************************** STEP-I TIE **************************************
+*******************************************************************************
+*Step, Nlgeom
+*Static
+1.0,1.0
+*Restart, write, freq=1000
+*Boundary, Op=New
+TOPRIM,1,6,0
+BOTRIM,1,6,0
+NODESET,1,6,0
+*Output, field, var=pre
+*Element output, rebar
+s,rbang
+*end step
+*******************************************************************************
+*******************************************************************************

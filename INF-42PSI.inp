@@ -1,0 +1,128 @@
+*Heading
+**150 60 ZR17 ATR 3175R APRILIA TL-  INFLATION
+*preprint, model=yes
+*******************************************************************************
+*****************************  TIE ********************************************
+*******************************************************************************
+*SYMMETRIC MODEL GENERATION, PERIODIC=CONSTANT, NODE=1000000, ELEM=1000000
+0, 0, 0, 0, 1, 0
+30, 12
+*******************************************************************************
+***************************** ROAD DEFINITION *********************************
+*******************************************************************************
+*NODE,NSET=ROAD
+ 5, 310, 0, 0
+*SURFACE,TYPE=CYLINDER,NAME=ROADSURF
+ 310, 0, 0, 310, 0, 1
+ 310, 1, 0
+ START, -200, 0.
+ LINE,   200, 0.
+*RIGID BODY,REF NODE=ROAD,ANALYTICAL SURFACE=ROADSURF
+*CONTACT PAIR,INTERACTION=TREADROAD
+ ROAD-TREAD-SURF, ROADSURF
+*SURFACE INTERACTION,NAME=TREADROAD
+*FRICTION
+ 0.0
+*Surface Behavior, Augmented 
+*******************************************************************************
+***************************** STEP-I PRE-INFLATION ******************************
+*******************************************************************************
+*step,inc=100,nlgeom=yes
+*static
+0.25,1
+*boundary,OP=NEW
+ TOP, 1, 1
+ TOP, 2, 2, -2
+ TOP, 3, 6
+ BOT, 1, 1
+ BOT, 2, 2, 2
+ BOT, 3, 6
+ ROAD,1,6
+*Dsload, op=NEW
+INFSURF, P, 0.1
+*RESTART, WRITE, FREQ=100
+*OUTPUT,FIELD,FREQ=100
+*ELEMENT OUTPUT
+ S,LE
+*ELEMENT OUTPUT,REBAR
+ S,LE
+*NODE OUTPUT
+ U,
+*contact output, variables= all
+*OUTPUT,HISTORY,FREQ=0
+*print, solve=yes
+*END STEP
+*******************************************************************************
+***************************** STEP-II RIM JOINING ******************************
+*******************************************************************************
+*step,inc=100,nlgeom=yes
+*static
+0.2, 1., 1e-05, 1.
+*CHANGE FRICTION,INTERACTION=IntProp-1
+*FRICTION
+0.1
+** Name: BOTRIM Type: Displacement/Rotation
+*Boundary, op=NEW
+ BOTRIM, 1, 1
+ BOTRIM, 2, 2, 23.0
+ BOTRIM, 3, 6
+ TOPRIM, 1, 1
+ TOPRIM, 2, 2, -23.0
+ TOPRIM, 3, 6
+ TOP, 1, 1
+ TOP, 2, 2, -2
+ TOP, 3, 6
+ BOT, 1, 1
+ BOT, 2, 2, 2
+ BOT, 3, 6
+*Dsload, op=NEW
+INFSURF, P, 0.1
+*RESTART, WRITE, FREQ=100
+*OUTPUT,FIELD,number interval=8
+*ELEMENT OUTPUT
+ S,LE
+*ELEMENT OUTPUT,REBAR
+ S,LE
+*NODE OUTPUT
+ U,
+*contact output, variables= all
+*OUTPUT,HISTORY,number interval=8
+*print, solve=yes
+*END STEP
+*******************************************************************************
+*******************************************************************************
+***************************** STEP-III INFLATION *******************************
+*******************************************************************************
+*step,inc=100,nlgeom=yes
+*static
+0.1,1.0
+*CHANGE FRICTION,INTERACTION=IntProp-1
+*FRICTION
+0.1
+*boundary,OP=NEW
+ BOTRIM, 1, 1
+ BOTRIM, 2, 2, 25.0
+ BOTRIM, 3, 6
+ TOPRIM, 1, 1
+ TOPRIM, 2, 2, -25.0
+ TOPRIM, 3, 6
+ ROAD,1,6
+** Name: Load-1   Type: Pressure
+*Dsload, op=NEW
+INFSURF, P, 0.1
+** Name: Load-2   Type: Pressure
+*Dsload, op=NEW
+INFSURF, P, 0.19
+*OUTPUT,FIELD,FREQ=100
+*ELEMENT OUTPUT
+ S,LE
+*ELEMENT OUTPUT,REBAR
+ S,LE
+*NODE OUTPUT
+ U,
+*contact output, variables= all
+*OUTPUT,HISTORY,FREQ=0
+*print, solve=yes
+*END STEP
+*******************************************************************************
+*******************************************************************************
